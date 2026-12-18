@@ -18,17 +18,17 @@ Kemeleon encodings provide obfuscation of encapsulation keys and ciphertexts, re
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.9.0
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.3
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-irtf-cfrg-kemeleon.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1044,11 +1044,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">Kemeleon</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Günther, et al.</td>
-<td class="center">Expires 10 May 2027</td>
+<td class="center">Expires 21 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1061,12 +1061,12 @@ svg {
 <dd class="internet-draft">draft-irtf-cfrg-kemeleon-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-06" class="published">6 November 2026</time>
+<time datetime="2026-12-18" class="published">18 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-10">10 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-21">21 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1120,7 +1120,7 @@ Kemeleon encodings provide obfuscation of encapsulation keys and ciphertexts, re
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 10 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 21 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1208,6 +1208,17 @@ Kemeleon encodings provide obfuscation of encapsulation keys and ciphertexts, re
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3">
                 <p id="section-toc.1-1.6.2.3.1"><a href="#section-6.3" class="auto internal xref">6.3</a>.  <a href="#name-timing-side-channels" class="internal xref">Timing Side-Channels</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.1">
+                    <p id="section-toc.1-1.6.2.3.2.1.1"><a href="#section-6.3.1" class="auto internal xref">6.3.1</a>.  <a href="#name-constant-time-vector-encodi" class="internal xref">Constant-Time Vector Encoding</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.2">
+                    <p id="section-toc.1-1.6.2.3.2.2.1"><a href="#section-6.3.2" class="auto internal xref">6.3.2</a>.  <a href="#name-constant-time-vector-decodi" class="internal xref">Constant-Time Vector Decoding</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.3">
+                    <p id="section-toc.1-1.6.2.3.2.3.1"><a href="#section-6.3.3" class="auto internal xref">6.3.3</a>.  <a href="#name-rejection-sampling-variant" class="internal xref">Rejection Sampling Variant</a></p>
+</li>
+                </ul>
 </li>
             </ul>
 </li>
@@ -1372,18 +1383,18 @@ VectorEncode(a):
 <div class="alignLeft art-text artwork" id="section-4.1-5">
 <pre>
 VectorDecode(r):
-   y = from_bytes(r) # little endian
-   x = y % q^n
+   x = from_bytes(r) # little endian
    for i from 1 to n:
       a[i] = x % q
       x = x // q
    return a
 </pre><a href="#section-4.1-5" class="pilcrow">¶</a>
 </div>
-<p id="section-4.1-6">The following algorithm <code>SamplePreimage</code> samples an uncompressed pre-image of a coefficient <code>c</code> at random, where <code>u</code> is the decompressed value of <code>c</code>.
+<p id="section-4.1-6">See <a href="#timing-security" class="auto internal xref">Section 6.3</a> for implementations of <code>VectorEncode</code> and <code>VectorDecode</code> that produce the same output distributions and run in constant time with respect to their input values.<a href="#section-4.1-6" class="pilcrow">¶</a></p>
+<p id="section-4.1-7">The following algorithm <code>SamplePreimage</code> samples an uncompressed pre-image of a coefficient <code>c</code> at random, where <code>u</code> is the decompressed value of <code>c</code>.
 It must take as input values of <code>u</code> that are output from <code>Decompress_d</code>.
-The mapping is based on the <code>Compress_d</code>, <code>Decompress_d</code> algorithms from (Section 4.2.1 <span>[<a href="#FIPS203" class="cite xref">FIPS203</a>]</span>).<a href="#section-4.1-6" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-4.1-7">
+The mapping is based on the <code>Compress_d</code>, <code>Decompress_d</code> algorithms from (Section 4.2.1 <span>[<a href="#FIPS203" class="cite xref">FIPS203</a>]</span>).<a href="#section-4.1-7" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-4.1-8">
 <pre>
 SamplePreimage(d,u,c):
    if d == 10:
@@ -1420,7 +1431,7 @@ SamplePreimage(d,u,c):
       return (u + rand) % q
    else:
       return err
-</pre><a href="#section-4.1-7" class="pilcrow">¶</a>
+</pre><a href="#section-4.1-8" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
@@ -1798,8 +1809,100 @@ Decoding the value in question and re-encoding it with the public randomness wil
 <a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name-timing-side-channels" class="section-name selfRef">Timing Side-Channels</a>
         </h3>
 <p id="section-6.3-1">Beyond timing side-channel considerations for ML-KEM itself, care should be taken when using Kemeleon encodings.
-Algorithms required to perform large integer arithmetic may leak information via timing.
+In particular, several operations may leak information via timing, such as large integer arithmetic and sampling random numbers from a non-public bound.
 Additionally, rejecting and re-generating encapsulation keys or ciphertexts may leak information about the use of Kemeleon encodings, as might the overhead of the encoding itself.<a href="#section-6.3-1" class="pilcrow">¶</a></p>
+<p id="section-6.3-2">Timing leakage in the encoding of encapsulation keys can be especially problematic because some use cases require the encapsulation key to remain secret.
+For instance, certain password-authenticated key exchange protocols encrypt an encoding of the encapsulation key, and leaking information about the encrypted encapsulation key reveals information about the password <span>[<a href="#TEMPO" class="cite xref">TEMPO</a>]</span>.<a href="#section-6.3-2" class="pilcrow">¶</a></p>
+<div id="ct-vector-encode">
+<section id="section-6.3.1">
+          <h4 id="name-constant-time-vector-encodi">
+<a href="#section-6.3.1" class="section-number selfRef">6.3.1. </a><a href="#name-constant-time-vector-encodi" class="section-name selfRef">Constant-Time Vector Encoding</a>
+          </h4>
+<p id="section-6.3.1-1">An efficient constant-time implementation that produces the same output distribution as <code>VectorEncode</code> is the following:<a href="#section-6.3.1-1" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-6.3.1-2">
+<pre>
+# Public constants, precomputed:
+#   t    = 76                        # stat. distance and byte alignment
+#   b    = 2996                      # bit_length(q^n)
+#   M_hi = floor(2^(b+t) / q^n)
+#   s    = 2^(b+t) mod q^n
+VectorEncodeCT(a):
+   x = 0
+   for i from n down to 1:
+      x = x*q + a[i]                 # Horner's rule, results in same x as VectorEncode
+   m_hi &lt;--$ [0,...,M_hi]
+   m_lo &lt;--$ [0,...,M_hi-1]
+   m = CTSelect(x &lt; s, m_hi, m_lo)   # constant-time comparison and select
+   y = x + m*q^n
+   return to_bytes(y,(b+t)/8)        # little endian, (b+t)/8 bytes
+</pre><a href="#section-6.3.1-2" class="pilcrow">¶</a>
+</div>
+<p id="section-6.3.1-3">Here, <code>CTSelect(c, z1, z2)</code> returns <code>z1</code> if the condition <code>c</code> is true and <code>z2</code> otherwise, without branching on <code>c</code>.
+To fully prevent leaking information about <code>a</code>, an implementation <span class="bcp14">SHOULD</span> also:<a href="#section-6.3.1-3" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-6.3.1-4.1">
+              <p id="section-6.3.1-4.1.1">Use fixed-width integers with branch-free operations for addition, multiplication, and comparison.<a href="#section-6.3.1-4.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-6.3.1-4.2">
+              <p id="section-6.3.1-4.2.1">On platforms where multiplication instructions themselves do not run in constant time, this must be taken into account <span>[<a href="#CTMUL" class="cite xref">CTMUL</a>]</span>.
+Note that the same consideration also applies to implementations of ML-KEM itself.<a href="#section-6.3.1-4.2.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+<p id="section-6.3.1-5">The random number generator does not need to run in constant time.
+For instance, rejection sampling may be used by the random number generation, since the two upper bounds <code>M_hi</code> and <code>M_hi-1</code> are both public and always sampled.
+The following optimizations are possible while still ensuring constant-time code:<a href="#section-6.3.1-5" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-6.3.1-6.1">
+              <p id="section-6.3.1-6.1.1">The width of the fixed-width integers can grow with each iteration.
+Specifically, the <code>j</code>-th iteration (starting at <code>j = 1</code>) can use integers of <code>12*j</code> bits, since in the <code>j</code>-th iteration it holds that <code>x &lt; q^j &lt; 2^(12*j)</code>.<a href="#section-6.3.1-6.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-6.3.1-6.2">
+              <p id="section-6.3.1-6.2.1">On 32-bit platforms, it may be more efficient to process two coefficients per iteration instead of one, since <code>q^2 &lt; 2^24</code>.
+The two coefficients are first combined into <code>temp = q*a[i] + a[i-1]</code>, and then <code>x = x*q^2 + temp</code> is computed.
+This reduces the number of passes that are made over the larger integer <code>x</code>.
+On 64-bit platforms, it may even be more efficient to process five coefficients at once, since <code>q^5 &lt; 2^60</code>.<a href="#section-6.3.1-6.2.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+</section>
+</div>
+<div id="ct-vector-decode">
+<section id="section-6.3.2">
+          <h4 id="name-constant-time-vector-decodi">
+<a href="#section-6.3.2" class="section-number selfRef">6.3.2. </a><a href="#name-constant-time-vector-decodi" class="section-name selfRef">Constant-Time Vector Decoding</a>
+          </h4>
+<p id="section-6.3.2-1">To prevent leaking information about <code>a</code>, an implementation of <code>VectorDecode</code> <span class="bcp14">SHOULD</span>:<a href="#section-6.3.2-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-6.3.2-2.1">
+              <p id="section-6.3.2-2.1.1">Use fixed-width integers with branch-free operations.<a href="#section-6.3.2-2.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-6.3.2-2.2">
+              <p id="section-6.3.2-2.2.1">Replace the division and modulo by <code>q</code> with a multiply by a precomputed reciprocal of <code>q</code>, and then computing the remainder as <code>x - q*quotient</code>.
+For this, implementations can use Barrett reduction with a branch-free correction step, or a round-up reciprocal using Granlund-Montgomery that gives the exact quotient with no correction <span>[<a href="#DIVCONST" class="cite xref">DIVCONST</a>]</span>.<a href="#section-6.3.2-2.2.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+<p id="section-6.3.2-3">The following optimizations are possible while still ensuring constant-time code:<a href="#section-6.3.2-3" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-6.3.2-4.1">
+              <p id="section-6.3.2-4.1.1">Similar to <code>VectorEncodeCT</code>, the considered width of the fixed-width integers can decrease in each iteration.
+Specifically, iteration <code>j</code> (starting at <code>j = 0</code>) can use integers of <code>(b+t) - 11*j</code> bits, since each iteration shrinks <code>x</code> by at least 11 bits because <code>q &gt; 2^11</code>.<a href="#section-6.3.2-4.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-6.3.2-4.2">
+              <p id="section-6.3.2-4.2.1">As a further optimization, two coefficients can be extracted in each iteration by dividing by <code>q^2</code> and splitting the resulting remainder into its two base-<code>q</code> digits using single-word divisions by <code>q</code>.
+These divisions should be implemented by multiplying with a precomputed reciprocal to avoid leaking information about <code>x</code>.<a href="#section-6.3.2-4.2.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+</section>
+</div>
+<div id="ct-rejection">
+<section id="section-6.3.3">
+          <h4 id="name-rejection-sampling-variant">
+<a href="#section-6.3.3" class="section-number selfRef">6.3.3. </a><a href="#name-rejection-sampling-variant" class="section-name selfRef">Rejection Sampling Variant</a>
+          </h4>
+<p id="section-6.3.3-1">When using <code>EncodeEkR</code> and <code>DecodeEkR</code>, the outcome of the check <code>x &gt;= 2^b</code> in <code>VectorEncodeR</code> will inherently be observable.
+This can reveal that a rejection occurred, and may thereby reveal the use of Kemeleon encodings.
+Nevertheless, with a constant-time implementation of <code>VectorEncodeR</code> and <code>VectorDecodeR</code> using the same techniques as in <code>VectorEncode</code> and <code>VectorDecode</code>, no information is leaked about a fresh encapsulation key that satisfies <code>x &lt; 2^b</code>.<a href="#section-6.3.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
 </section>
 </div>
 </section>
@@ -1860,6 +1963,14 @@ Additionally, rejecting and re-generating encapsulation keys or ciphertexts may 
         <dd>
 <span class="refAuthor">Abdalla, M.</span>, <span class="refAuthor">Haase, B.</span>, and <span class="refAuthor">J. Hesse</span>, <span class="refTitle">"CPace, a balanced composable PAKE"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-irtf-cfrg-cpace-21</span>, <time datetime="2026-04-22" class="refDate">22 April 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-cpace-21">https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-cpace-21</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="CTMUL">[CTMUL]</dt>
+        <dd>
+<span class="refAuthor">Pornin, T.</span>, <span class="refTitle">"Constant-Time Mul"</span>, <span>&lt;<a href="https://www.bearssl.org/ctmul.html">https://www.bearssl.org/ctmul.html</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="DIVCONST">[DIVCONST]</dt>
+        <dd>
+<span class="refAuthor">Granlund, T.</span> and <span class="refAuthor">P. Montgomery</span>, <span class="refTitle">"Division by invariant integers using multiplication"</span>, <span class="refContent">ACM</span>, <span class="seriesInfo">Proceedings of the ACM SIGPLAN 1994 conference on Programming language design and implementation pp. 61-72</span>, <span class="seriesInfo">DOI 10.1145/178243.178249</span>, <time datetime="1994-06" class="refDate">June 1994</time>, <span>&lt;<a href="https://doi.org/10.1145/178243.178249">https://doi.org/10.1145/178243.178249</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="ECDH-PSI">[ECDH-PSI]</dt>
         <dd>
 <span class="refAuthor">Wang, Y.</span>, <span class="refAuthor">ChangWenting</span>, <span class="refAuthor">Lu, Y.</span>, <span class="refAuthor">Hong, C.</span>, and <span class="refAuthor">J. Peng</span>, <span class="refTitle">"PSI based on ECDH"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ecdh-psi-00</span>, <time datetime="2024-10-21" class="refDate">21 October 2024</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ecdh-psi-00">https://datatracker.ietf.org/doc/html/draft-ecdh-psi-00</a>&gt;</span>. </dd>
@@ -1869,8 +1980,12 @@ Additionally, rejecting and re-generating encapsulation keys or ciphertexts may 
 <span class="refTitle">"obfs4 (The obfourscator)"</span>, <span>n.d.</span>, <span>&lt;<a href="https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird/-/blob/HEAD/doc/obfs4-spec.txt">https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird/-/blob/HEAD/doc/obfs4-spec.txt</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="OPAQUE">[OPAQUE]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Bourdrez, D.</span>, <span class="refAuthor">Krawczyk, H.</span>, <span class="refAuthor">Lewi, K.</span>, and <span class="refAuthor">C. A. Wood</span>, <span class="refTitle">"The OPAQUE Augmented PAKE Protocol"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-irtf-cfrg-opaque-18</span>, <time datetime="2024-11-21" class="refDate">21 November 2024</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-opaque-18">https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-opaque-18</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="TEMPO">[TEMPO]</dt>
+      <dd>
+<span class="refAuthor">Arriaga, A.</span>, <span class="refAuthor">Barbosa, M.</span>, and <span class="refAuthor">S. Jarecki</span>, <span class="refTitle">"Tempo: An ML-KEM to PAKE Compiler Resilient to Timing Attacks"</span>, <span class="refContent">Universitatsbibliothek der Ruhr-Universitat Bochum</span>, <span class="seriesInfo">IACR Transactions on Cryptographic Hardware and Embedded Systems vol. 2026, no. 3, pp. 744-768</span>, <span class="seriesInfo">DOI 10.46586/tches.v2026.i3.744-768</span>, <time datetime="2026-07" class="refDate">July 2026</time>, <span>&lt;<a href="https://doi.org/10.46586/tches.v2026.i3.744-768">https://doi.org/10.46586/tches.v2026.i3.744-768</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
